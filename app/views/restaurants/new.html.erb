@@ -1,0 +1,18 @@
+<div class="card shadow-sm p-4">
+  <h1>Novo Restaurante</h1>
+  <hr>
+
+  <%= simple_form_for(@restaurant) do |f| %>
+    <%= f.input :name, label: "Nome do Restaurante", placeholder: "Ex: Pizzeria Napoli" %>
+    <%= f.input :address, label: "Endereço", placeholder: "Rua das Flores, 123" %>
+    <%= f.input :phone_number, label: "Telefone" %>
+
+    <% # Usamos a constante que definiste no Model para as categorias %>
+    <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Escolha uma categoria" %>
+
+    <div class="mt-3">
+      <%= f.submit "Criar Restaurante", class: "btn btn-primary" %>
+      <%= link_to "Cancelar", restaurants_path, class: "btn btn-outline-secondary ms-2" %>
+    </div>
+  <% end %>
+</div>

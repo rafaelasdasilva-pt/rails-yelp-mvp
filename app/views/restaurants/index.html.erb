@@ -1,0 +1,13 @@
+<h1>Restaurantes</h1>
+
+<div class="list-group">
+  <% @restaurants.each do |restaurant| %>
+    <div class="list-group-item">
+      <%= link_to restaurant.name, restaurant_path(restaurant) %>
+      <span class="badge bg-secondary"><%= restaurant.category %></span>
+    </div>
+  <% end %>
+</div>
+
+<hr>
+<%= link_to "Adicionar Novo Restaurante", new_restaurant_path, class: "btn btn-primary" %>
